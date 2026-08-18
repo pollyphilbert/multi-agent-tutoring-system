@@ -1,0 +1,226 @@
+[
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "Erste Schritte in C++"
+    ],
+    "content": "Wir betrachten typische Aspekte eines Computerprogramms am Beispiel der Programmiersprache C++. Die Grundkonzepte gelten jedoch für die meisten Programmiersprachen.\nWas ist eigentlich eine Programmiersprache? Eine Programmiersprache ist eine formale Sprache, die der Formulierung von Algorithmen dient, welche von einem Computer ausgeführt werden können. Um auch für Menschen verständlich zu sein, sind die meisten Programmiersprachen an der englischen Sprache angelehnt. Dies trifft auch auf C++ zu.\nEin C++-Programm wird in mehreren Arbeitsschritten erstellt:\n- (1) Der Quelltext des Programms wird mit einem Editor (z. B. Kate, gedit, Emacs, vim, Atom) erstellt und abgespeichert, etwa in einer Datei mit dem Namen hello.cc .\n- (2) Anschließend wird der Quelltext mit einem Compiler in ein ausführbares Programm übersetzt . Der Befehl\n<!-- formula-not-decoded -->\nerzeugt zum Beispiel durch Aufruf des C++-Compilers der Gnu Compiler Collection (GCC) im aktuellen Verzeichnis eine ausführbare Datei mit dem Namen hello .\n- (3) Das Programm kann nun durch Eingabe von ./hello ausgeführt werden.\nHinweis: Mit der Tastenkombination <Strg>+<C> kann ein laufendes Programm in der Konsole abgebrochen werden.\nDas Vokabular einer Programmiersprache besteht aus ihren Schlüsselwörtern . Das sind diejenigen Wörter, die durch die Definition der Sprache eine festgelegte Bedeutung haben und vom Compiler erkannt werden."
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.1. Das erste Programm"
+    ],
+    "content": "Um ein intuitives Verständnis vom Aufbau eines C++-Programms zu entwickeln, steigen wir mithilfe einiger Beispiele direkt in die Programmierung mit C++ ein. Die vorkommenden Anweisungen werden in späteren Lektionen genauer erläutert. Die Datei hello.cc enthalte den folgenden Quelltext (wobei die Zeilennummern nur der Orientierung dienen und nicht zum eigentlichen Quellcode gehören):\n```\n1 #include <iostream> 2 main() 3 { 4 std::cout << \"Hello World!\\n\"; 5 }\n```"
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.1. Das erste Programm"
+    ],
+    "content": "Wird dieses Programm kompiliert und ausgeführt, so wird der Quelltext Zeile für Zeile abgearbeitet. Mit der Präprozessoranweisung #include <...> in Zeile 1 wird eine zusätzliche Datei in das Programm eingebunden. In diesem Fall die Bibliothek <iostream> (input/output stream), welche Methoden zur Texteingabe und -ausgabe bereitstellt. Das eigentliche Hauptprogramm beginnt in Zeile 2 mit dem Schlüsselwort main() und wird von den geschweiften Klammern in den Zeilen 3 und 5 umfasst. Jedes C++-Programm hat eine solche main -Funktion. In Zeile 4 steht die einzige Anweisung dieses kurzen Programms: std::cout steht hier für die Standardausgabe auf der Konsole und diese Zeile bewirkt, dass alles, was nach dem Ausgabeoperator << steht, auf dem Bildschirm ausgegeben wird. Unser Programm schreibt die in Anführungszeichen stehende Zeichenkette, das heißt den Text Hello World! gefolgt von einem Zeilenumbruch ( \"\\n\" ), in die Konsole.\nWichtig: Jede Anweisung in einem C++-Programm muss mit einem Semikolon abgeschlossen werden."
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.2. Ein komplexeres Beispiel"
+    ],
+    "content": "Als nächstes betrachten wir ein Programm, welches eine vom Benutzer eingegebene Zahl einliest, deren Quadratwurzel berechnet und diese ausgibt. Dazu sei der folgende Quelltext in einer Datei abgespeichert:\n```\n1 #include <iostream> 2 #include <cmath> 3 4 // Programm zur Berechnung von Quadratwurzeln 5 int main() 6 { 7 float x,y; 8 9 std::cout << \"Berechnung der Quadratwurzel\\n\"; 10 std::cout << \"Gib eine Zahl ein: \"; 11 12 std::cin >> x; 13 14 if ( x >= 0 ) { 15 y = sqrt(x); 16 std::cout << \"Die Wurzel aus \" << x << \" ist \" << y << std::endl; 17 } 18 else { 19 std::cout << \"FEHLER: Eingegebene Zahl ist negativ!\\n\"; 20 } 21 22 return 0; 23 }\n```"
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.2. Ein komplexeres Beispiel"
+    ],
+    "content": "In den Zeilen 1 und 2 werden wieder Hilfsbibliotheken eingebunden, <cmath> stellt dabei verschiedene mathematische Funktionen bereit. Die dritte Zeile ist leer und wird daher vom Compiler ignoriert. Bei Zeile 4 handelt es sich um einen Kommentar , welcher der Erklärung des Quellcodes dient und vom Compiler ebenfalls ignoriert wird. Alles was in einer Zeile hinter einem Doppel-Schrägstrich ( // ) steht, ist für den Compiler unsichtbar. Das Hauptprogramm beginnt in Zeile 5. Das Schlüsselwort int kennzeichnet hier, dass die main -Funktion einen ganzzahligen (von engl. integer ) Rückgabewert hat. Dies hat hier keine weitere Bedeutung, ist jedoch eine Konvention, die von manchen Compilern erwartet wird. Genauso verhält es sich mit der Rückgabe des Werts 0 in Zeile 22. In Zeile 7 werden zwei Variablen x und y deklariert. Damit teilen wir dem Compiler mit, dass wir im Speicher des Computers Platz für die Darstellung von zwei Gleitkommazahlen benötigen. Was das genau bedeutet, wird im nächsten Abschnitt klar werden. Die Textausgaben in den Zeilen 9 und 10 kennen wir bereits aus unserem ersten Beispiel. Neu ist hingegen das Einlesen eines Werts in Zeile 12 als Gegenstück zur Ausgabe: std::cin bezeichnet die Standardeingabe über die Konsole und der Eingabeoperator >> bewirkt, dass ein vom Benutzer eingegebener Wert im Speicherplatz der Variable x gespeichert wird. Eine solche Eingabe wird immer mit <Enter> abgeschlossen."
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.2. Ein komplexeres Beispiel"
+    ],
+    "content": "Der Rest ist einigermaßen selbsterklärend und die Syntax werden wir in den folgenden Lektionen genauer erläutern. In Zeile 14 wird mit dem Schlüsselwort if geprüft, ob die eingegebene Zahl größer oder gleich 0 ist. Falls das der Fall ist, wird der von geschweiften Klammern umschlossene darauffolgende Block ausgeführt. Falls nicht, so wird der Block hinter dem Schlüsselwort else ausgeführt. In Zeile 15 wird die Variable y mit dem Wert der Quadratwurzel aus x belegt. In Zeile 16 wird das Ergebnis der Rechnung auf dem Bildschirm ausgegeben. Dabei wird der Operator << mehrfach verwendet, um die gewünschte Ausgabe aus mehreren Einzelbausteinen zusammenzusetzen. Die Ausgabe von std::endl ist dabei gleichbedeutend mit \"\\n\" und bewirkt einen Zeilenumbruch (end-of-line)."
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.2. Ein komplexeres Beispiel"
+    ],
+    "content": "Zum Abschluss noch ein paar Hinweise: Programme in C++ können theoretisch komplett formatfrei geschrieben werden, das heißt es spielt für den Compiler keine Rolle, ob der Quelltext eine bestimmte Zeilenstruktur hat. Das Programm aus dem obigen Beispiel könnte man also auch in eine einzige lange Zeile schreiben, solange man die entsprechenden Klammern und Semikolons richtig setzt. Für Programmierer die so etwas tun, ist jedoch ein besonders unangenehmer Platz in der Hölle reserviert. Daher - und natürlich um generell die Lesbarkeit von Programmen zu erhöhen - sollte man sich gleich zu Beginn einen gut lesbaren Programmierstil angewöhnen und gewisse Konventionen beachten. Dazu gehört zum Beispiel, dass man sinnvolle Namen für Variablen und Funktionen wählt, geschweifte Klammern nach einheitlichen Regeln setzt und zusammengehörende Teile des Quelltexts um die gleiche Anzahl von Leerzeichen einrückt.\nGerade bei komplizierteren Programmen sind Kommentare eine gute Möglichkeit, um die Funktionsweise eines Programms zu erklären. Ergänzend zu dem einzeiligen Kommentar aus dem Beispielprogramm sind in C++ auch mehrzeilige Kommentare möglich. Sie werden durch /* eingeleitet und mit */ beendet:\n```\n/* Ich bin ein mehrzeiliger Kommentar */\n```"
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.2. Ein komplexeres Beispiel"
+    ],
+    "content": "Die Verwendung von Kommentaren ist auch bei der Fehlersuche in Programmen (dem Debuggen ) hilfreich. Da sie vom Compiler ignoriert werden, können selektiv ganze Programmteile auskommentiert werden, um den Fehlerbereich so einzuschränken.\nKommentare zur Erläuterung der Programmfunktion sollten mit Bedacht eingesetzt werden. Sinnvolle Bezeichner und strukturierter Code sind häufig hilfreicher als eine Vielzahl langer Kommentare. Kurze und präzise Hinweise schaden jedoch selten. Eine gute Faustregel ist es, Quelltexte so zu schreiben und kommentieren, als ob es sich bei der Person, die diese lesen muss, um einen gewaltbereiten Psychopathen handelt, der den eigenen Wohnort kennt."
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.3. Aufbau eines C++-Programms"
+    ],
+    "content": "Unsere einleitenden Beispiele lassen den grundlegenden Aufbau eines C++-Programms bereits erahnen. In den ersten Zeilen stehen in der Regel Präprozessoranweisungen , mit denen notwendige Hilfsbibliotheken eingebunden werden. Eine Präprozessoranweisung ist dabei eine Zeile, die mit einer Raute ( # ) beginnt und heißt so, weil sie vom Präprozessor noch vor der eigentlichen Übersetzung des Programms bearbeitet wird. Solche Anweisungen müssen deshalb auch nicht wie alle übrigen Anweisungen mit einem Semikolon abgeschlossen werden. Der Präprozessor kann auch komplexere Aufgaben als das Einbinden von Hilfsbibliotheken ausführen, wir beschränken uns jedoch auf den bereits bekannten #include -Befehl."
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.3. Aufbau eines C++-Programms"
+    ],
+    "content": "Der Hauptteil eines jeden C++-Programms steht innerhalb der main -Funktion, das heißt innerhalb der geschweiften Klammen, die auf das Schlüsselwort main() folgen. Ganz allgemein bezeichnet man eine Folge von Anweisungen die von geschweiften Klammen umgeben sind als Block . In den folgenden Abschnitten werden wir einige Beispiele von möglichen Anweisungen kennenlernen. Um dieses Skript übersichtlicher zu gestalten, werden wir uns bei der Darstellung häufig auf die Anweisungen selbst beschränken und gehen vorerst immer davon aus, dass diese innerhalb der main -Funktion eines Programms stehen. Wie bereits erwähnt, ist es eine gängige Konvention, dass die main -Funktion den Rückgabetyp int hat und bei normaler Ausführung den Wert 0 zurückgibt. Die genaue Bedeutung von Rückgabetypen und -werten werden wir in einem späteren Kapitel erläutern. Zusammengefasst hat ein C++-Programm die folgende Struktur:\n```\n1 #include <...> 2 int main() 3 { 4 // Anweisungen 5 return 0; 6 }\n```"
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.4. Variablen"
+    ],
+    "content": ""
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.4. Variablen"
+    ],
+    "content": "```\nint i; // Deklaration einer Integervariable float x; // Deklaration einer Floatvariable int summe, differenz; // Deklaration von zwei Variablen\n```\nHierbei muss man beachten, dass eine Variable immer nur innerhalb des Blocks, in dem sie deklariert wurde, verwendet werden kann. Man spricht vom sogenannten Scope oder Gültigkeitsbereich.\nHinweis: Variablennamen dürfen in C++ aus Buchstaben, Ziffern und Unterstrichen bestehen, wobei das erste Zeichen keine Ziffer sein darf. Schlüsselwörter (z. B. int , main , if ) dürfen logischerweise nicht als Bezeichner für Variablen verwendet werden. Es wird zwischen Groß- und Kleinschreibung unterschieden, das heißt, dass beispielsweise Hausnr und HausNr zwei unterschiedliche Variablen bezeichnen können.\nZuweisungen. Die Zuweisung von Werten erfolgt mit dem Zuweisungsoperator = und bewirkt, dass die links des Operators stehende Variable mit dem Wert des rechts davon stehenden Ausdrucks belegt wird. Was wir unter einem Ausdruck genau verstehen, wird in Kürze klar werden. Für den Moment begnügen wir uns noch mit konstanten Werten. Wenn man möchte, kann man Variablen direkt bei der Deklaration initialisieren, das heißt ihnen einen bestimmten Wert zuweisen.\n```\nint j = 3; // Deklaration und Initialisierung char buchstabe = 'b'; // Deklaration und Initialisierung j = 4; // Aenderung des Werts auf 4\n```"
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.4. Variablen"
+    ],
+    "content": "Achtung: Es hängt vom jeweiligen Compiler ab, was passiert, wenn man mit einer deklarierten Variable arbeitet, der nie ein Wert zugewiesen wurde. Dies muss nicht unbedingt zu einer Warnung oder Fehlermeldung des Compilers führen.\nKonstanten. Konstanten sind spezielle Variablen deren Werte sich im Verlauf des Programms nicht ändern dürfen. Sie werden mit dem Schlüsselwort const definiert und müssen direkt initialisiert werden.\n```\nconst float pi = 3.141592; // Die Kreiszahl Pi\n```\nVersucht man den Wert einer Konstanten später zu ändern, erhält man beim Übersetzen des Programms eine Fehlermeldung.\nKlassischer Fehler: Man muss darauf achten, passende Variablentypen zu wählen. Wenn man einer Variable den Wert eines Ausdrucks zuweist, dessen Typ nicht zu dem der Variable passt, so findet - falls möglich - eine implizite Typkonvertierung statt.\n```\nint i; // in i koennen nur ganze Zahlenwerte gespeichert werden i = 2.7; // hier findet eine Typkonvertierung statt\n```\nIm obigen Fall entählt die Variable i beispielsweise anschließend den Wert 2."
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.5. Felder"
+    ],
+    "content": "Es ist oft hilfreich, mehrere Variablen gleichen Typs zusammenzufassen, etwa wenn man mit Vektoren oder Matrizen arbeitet. Die einfachste Möglichkeit dazu ist die Verwendung von Feldern (engl. Arrays ). Ein Feld wird deklariert wie eine Variable, wobei die Größe - das heißt die Anzahl der Einträge - in eckigen Klammern angehängt wird, zum Beispiel:\n```\nfloat vektor[3]; // Feld aus 3 Gleitkommazahlen int matrix[3][2]; // 3x2-Matrix aus ganzen Zahlen\n```\nDer Zugriff und die Zuweisung von Werten funktionieren wie bei normalen Variablen, der Index des jeweiligen Eintrags steht in eckigen Klammern.\n```\nvektor[0] = 2.1; vektor[1] = 0.0; vektor[2] = 5.7; matrix[2][1] = 2;\n```\nDabei muss man beachten, dass Indizes in C++ immer mit 0 beginnen. Im Beispiel besitzt der Vektor beispielsweise Einträge mit den Indizes 0, 1 und 2. Wie Variablen können auch Felder direkt bei der Deklaration initialisiert werden. Dazu werden die entsprechenden Werte, durch Kommas getrennt, in geschweiften Klammern als sogenannte Initialisierungsliste angegeben. Die Angabe der Feldgröße kann in diesem Fall weggelassen werden, wobei bei mehrdimensionalen Feldern lediglich die Größe in der ersten Dimension fehlen darf:\n```\nint vektor[] = {2.1, 0.0, 5.7}; float matrix[][2] = {{1,0}, {4,2}, {0,2}};\n```"
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.5. Felder"
+    ],
+    "content": "Klassischer Fehler: Versucht man im obigen Beispiel auf den nicht definierten Eintrag vektor[3] zuzugreifen, führt das in der Regel nicht zu einer Fehlermeldung des Compilers, sondern zu einem unerwünschten Programmverhalten. Diese Art von Programmierfehlern ist besonders schwer zu finden."
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.6. Ein- und Ausgabe über std::cin und std::cout"
+    ],
+    "content": "Die Ein- und Ausgabe von Werten haben wir bereits in den einleitenden Beispielen kennengelernt. Hierfür muss die Bibliothek <iostream> vor der main -Funktion mit einer Präprozessoranweisung eingebunden werden: #include <iostream> .\nMöchte man einer Variable einen vom Benutzer in der Konsole einzugebenden Wert zuweisen, so geschieht dies über den Input Stream std::cin mithilfe des Eingabeoperators >> , der manchmal auch als Extraktionsoperator bezeichnet wird.\n```\nint j; std::cin >> j;\n```\nDie Benutzereingabe in der Konsole wird dabei wie alle dortigen Eingaben mit <Enter> bestätigt. Die verwendete Variable muss vorher deklariert werden und zum Typ der Eingabe passen, da sonst eine Typkonvertierung stattfindet.\nDie Ausgabe von Text und Variablenwerten in der Konsole geschieht über den Output Stream mit dem Ausgabeoperator << . Vorher festgelegte Texte werden dabei als Zeichenkette, das heißt umschlossen von doppelten Anführungszeichen ( \" ), hinter den Operator geschrieben. Die Werte von Variablen werden ausgegeben, indem man den Bezeichner der Variable (ohne Anführungszeichen) hinter den Ausgabeoperator schreibt. Wie wir bereits gesehen haben, können dabei mehrere Ausgaben aneinander gehängt werden. Das Zeichen \"\\n\" innerhalb einer Zeichenkette bewirkt genauso wie das Schlüsselwort std::endl einen Zeilenumbruch."
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.6. Ein- und Ausgabe über std::cin und std::cout"
+    ],
+    "content": "```\n1 #include <iostream> 2 int main() 3 { 4 int beine = 8; 5 float pi = 3.14, e = 2.71; 6 std::cout << \"Spinnen haben \" << beine << \" Beine\\n\"; 7 std::cout << \"pi=\" << pi << \", e=\" << e << std::endl; 8 return 0; 9 }\n```\n```\nDieser Code führt beispielsweise zu der Ausgabe von Beine\n```\n```\nSpinnen haben 8 pi=3.14, e=2.71 in der Konsole.\n```\ngehören.\nOperatoren. Wir betrachten nun einige Arten von häufig verwendeten Operatoren in C++. In späteren Lektionen werden noch mehr hinzukommen.\nArithmetische Operatoren: Die Zeichen\n<!-- formula-not-decoded -->\nstehen in C++ für die klassischen Grundrechenarten und können beispielsweise auf die Datentypen int und float angewendet werden. Wenn man nicht genau weiß, was man tut, sollte man immer nur Variablen gleichen Typs mit einem Operator verknüpfen.\nAchtung: Wendet man den Divisionsoperator / auf ganzzahlige Typen an, so wird auch ein ganzzahliger Typ zurückgegeben und daher der Nachkommaanteil abgeschnitten. Zum Beispiel liefert 7/4 den Wert 1 wohingegen 7.0/4.0 den Wert 1.75 liefert.\nDer Modulo-Operator % kann auf zwei ganzzahlige Typen angewendet werden, wobei der Ausdruck k%l den Rest liefert, der bei der Division von k durch l entsteht."
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.6. Ein- und Ausgabe über std::cin und std::cout"
+    ],
+    "content": "Kommen mehrere Operatoren in einem Ausdruck vor, so lässt sich die Reihenfolge ihrer Auswertung wie bei einer mathematischen Formel durch runde Klammern, also ( und ) , beeinflussen. Ohne die Verwendung von Klammern gilt die folgende Bindungsstärke:\n- (1) + , -(unär/als Vorzeichen) - bindet am stärksten,\n- (2) * , / , % ,\n- (3) + , -(binär/als Rechenoperation) - bindet am schwächsten.\nInkrement-/Dekrementoperatoren: Die Operatoren ++ und --erhöhen bzw. verringern den Wert des Operanden jeweils um 1. Beispielsweise hat\n<!-- formula-not-decoded -->\ngenau den gleichen Effekt wie\n<!-- formula-not-decoded -->"
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.7. Operatoren und Ausdrücke"
+    ],
+    "content": "Ein Ausdruck ist eine zulässige Formel aus Konstanten, Variablen, Operatoren und/oder Funktionsaufrufen, deren Auswertung bei gültiger Belegung der Variablen einen Wert eines bestimmten Typs liefert. Abstrakt können Ausdrücke induktiv definiert werden:\n- Konstanten und Variablen sind Ausdrücke.\n- Zulässige Verknüpfungen eines oder mehrerer Ausdrücke mit Operatoren und/oder Funktionen liefern wieder einen Ausdruck.\nBei den Funktionen kann es sich dabei um eigene Funktionen handeln (betrachten wir später), oder um bereits vorhandene, wie etwa die mathematischen Funktionen aus der Bibliothek <cmath> , wozu unter anderem\n<!-- formula-not-decoded -->\noder auch\n```\nx += 1;\n```\nDer Operator += kann dabei auch mit einem anderen Inkrement als 1 verwendet werden, x+=3 erhöht etwa den Wert von x um 3. Analog zu += lassen sich die Operatorn -= , *= und /= verwenden.\nHinweis: Die Operatoren ++ und --können sowohl vor (prefix) als auch hinter (postfix) dem Operanden stehen. Bei Voranstellung wird der entsprechende Wert vor der Auswertung des Ausdrucks erhöht bzw. verringert, im anderen Fall danach. Dazu ein Beispiel:\n```\nint n = 2; int x, y; x = n++; // x erhaelt den Wert 2 und n den Wert 3 y = ++n; // y erhaelt den Wert 4 und n den Wert 4\n```\nVergleichsoperatoren: Die Operatoren\n<!-- formula-not-decoded -->"
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.7. Operatoren und Ausdrücke"
+    ],
+    "content": "entsprechen genau den mathematischen Relationen »gleich«, »ungleich«, »kleiner«, »größer«, »kleiner-gleich« sowie »größer-gleich«, und geben dementsprechend einen logischen Wert, also true oder false zurück. Die Vergleichsoperatoren binden schwächer als die arithmetischen Operatoren.\nLogische Operatoren: Die logischen Verknüpfungen UND und ODER sowie die Negation sind durch die Operatoren\n<!-- formula-not-decoded -->\ngegeben. Hierbei gilt die Regel, dass ! stärker bindet als && , was wiederum stärker bindet als || . Falls etwa die Variablen a , b und c jeweils den Wert 2 haben und die Variable d den Wert 0, so hat der Ausdruck\n```\n(a==b || b==c) && c==d\n```\nden Wert false , der Ausdruck\n```\na==b || b==c && c==d\n```\nhingegen den Wert true.\nBindungsstärke aller bisherigen Operatoren. . Wir listen noch einmal alle bisherigen Operatoren auf, geordnet nach ihrer Bindungsstärke.\n- (1) () (Klammerung),\n- (2) ++ / --(postfix), [] (Zugriff auf Array-Element),\n- (3) + / -(Vorzeichen), ! , ++ / --(prefix),\n- (4) * , / , % ,\n- (5) + , -,\n- (6) < , > , <= , >= ,\n- (7) == , != ,\n```\n(8) && , (9) || , (10) = , += , -= , *= , /= .\n```"
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.7. Operatoren und Ausdrücke"
+    ],
+    "content": "Ohne Klammern werden Operatoren gleicher Bindungsstärke von links nach rechts ausgewertet. Um Fehler zu vermeiden, sollte man im Zweifel lieber eine Klammer zu viel als zu wenig setzen."
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.8. Kontrollstrukturen"
+    ],
+    "content": "Kontrollstrukturen ermöglichen uns die Steuerung des Programmablaufs durch Fallunterscheidungen und Wiederholungen.\nDie if -else -Verzweigung. Die wichtigste Möglichkeit zur Fallunterscheidung ist die if -else -Verzweigung , die wir bereits aus unserem einleitenden Beispiel kennen. Sie erlaubt uns in Abhängigkeit einer Bedingung unterschiedliche Anweisungen auszuführen. Die Syntax ist wie folgt:\n```\nif (bedingung) { anweisungen1; } else { anweisungen2; }\n```\nHat der Ausdruck bedingung den logischen Wert true , so wird der darauffolgende Anweisungsblock ausgeführt, hat er den logischen Wert false , so wird der Anweisungsblock nach dem Schlüsselwort else ausgeführt. Das Schlüsselwort else mit dem dazugehörenden Anweisungsblock ist dabei optional. Falls einer der Blöcke aus lediglich einer einzigen Anweisung besteht, so können die geschweiften Klammern weggelassen werden. Das folgende Beispiel zeigt, dass mehrere solcher Verzweigungen ineinander geschachtelt werden können.\n```\n1 #include <iostream> 2 int main() 3 { 4 int zahl; 5 std::cin >> zahl ; 6 if ( zahl > 0 ) { 7 std::cout << \"Die Zahl ist positiv\\n\"; 8 } 9 else if ( zahl < 0 ) { 10 std::cout << \"Die Zahl ist negativ\\n\"; 11 } 12 else { 13 std::cout << \"Die Zahl ist Null\\n\"; 14 } 15 return 0; 16 }\n```"
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.8. Kontrollstrukturen"
+    ],
+    "content": "Als Bedingung in der if -Abfrage kann theoretisch jeder Ausdruck stehen. Ein Ausdruck gilt dabei als false , falls sein numerischer Wert gleich 0 ist, anderenfalls gilt er als true . In der Regel verwendet man jedoch Vergleiche bzw. logische Verknüpfungen davon als Bedingung.\nKlassischer Fehler: Ein häufiger Anfängerfehler ist die Verwendung des Zuweisungsoperators = anstatt des Vergleichsoperators == in der Bedingung einer if -Abfrage. Das Konstrukt if (a=b) sorgt dafür, dass der bedingte Block immer dann ausgeführt wird, wenn b nicht 0 ist. Außerdem wird a dabei der Wert von b zugewiesen, das heißt nach der Abfrage hat die eigentlich richtige Bedingung a==b in jedem Fall den Wert true .\nDie while -Schleife. Die Verwendung von while -Schleifen ist die einfachste Möglichkeit, um Wiederholungen zu realisieren. Diese Schleifen sind nach dem Schlüsselwort while benannt, durch welches sie eingeleitet werden. Die Syntax ist folgendermaßen:\n```\nwhile (bedingung) { anweisungen; }\n```\nVerwendet man eine solche Schleife in einem Programm, so wird der Anweisungsblock der Schleife (der sogenannte Schleifenkörper ) wiederholt, solange die Bedingung bedingung erfüllt ist, das heißt den Wahrheitswert true hat.\nBeispiel:"
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.8. Kontrollstrukturen"
+    ],
+    "content": "```\n1 #include <iostream> 2 3 int main() 4 { 5 int countdown=3; 6 while (countdown>0) { 7 std::cout << countdown << \", \"; 8 countdown--; 9 } 10 std::cout << \"Los!\\n\"; 11 return 0; 12 }\n```\nIn diesem Programm wird in jedem Schleifendurchlauf der Wert der Variable countdown , gefolgt von einem Komma und einem Leerzeichen, ausgegeben und anschließend um 1 verringert. Führt man das übersetzte Programm aus, so erhält man die Ausgabe\n```\n3, 2, 1, Los! in der Konsole.\n```\nDa die Bedingung einer while -Schleife ganz oben steht und direkt vor dem ersten Durchlauf geprüft wird, spricht man auch von einer kopfgesteuerten Schleife. Eine leichte Abwandlung ist die fußgesteuerte do -while -Schleife . Ihre Syntax lautet:\n```\ndo { anweisungen; } while (bedingung);\n```\nMan beachte dabei das Semikolon in der letzten Zeile. Bei der Verwendung einer do -while -Schleife wird die Bedingung erst nach einem Durchlauf des Schleifenkörpers ausgewertet. Das bedeutet, dass die Anweisungen im Schleifenkörper in jedem Fall mindestens einmal ausgeführt werden - im Gegensatz zur normalen while -Schleife, deren Schleifenkörper übersprungen wird, falls die Bedingung gleich zu Beginn nicht erfüllt ist."
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.8. Kontrollstrukturen"
+    ],
+    "content": "Klassischer Fehler: Selbstverständlich muss man darauf achten, dass die Abbruchbedingung irgendwann erfüllt wird. Sonst landet man in einer Endlosschleife und die Ausführung des Programms wird unendlich lange fortgesetzt - oder zumindest bis zum nächsten Stromausfall oder Abbruch durch den Benutzer.\nDie for -Schleife. Wenn man a priori weiß, wie viele Wiederholungen eines Anweisungsblocks in einem Programm nötig sind, dann bietet sich die Verwendung einer for -Schleife an. Dies sind die in der Praxis wohl am häufigsten verwendeten Schleifen. Abstrakt folgt Ihre Verwendung dem Syntax:\n```\nfor (initialisierung; bedingung; inkrement) { anweisungen; }\n```\nDabei ist initialisierung eine Anweisung, bedingung ein boolescher Ausdruck und inkrement wieder eine Anweisung. Tritt in einem Programm eine for -Schleife auf, so passiert Folgendes:\n- (1) Die Anweisung initialisierung wird ausgeführt.\n- (2) Der Ausdruck bedingung wird ausgewertet; Hat er den Wert true , so läuft die Schleife weiter, anderenfalls wird der Schleifenkörper übersprungen und es wird direkt mit (5) fortgefahren.\n- (3) Die Anweisungen im Schleifenkörper werden ausgeführt.\n- (4) Die Anweisung inkrement wird ausgeführt und die Schleife springt zurück zu (2).\n- (5) Die Schleife endet und die Programmausführung wird mit der nächsten Anweisung nach der Schleife fortgesetzt."
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.8. Kontrollstrukturen"
+    ],
+    "content": "Zur Veranschaulichung betrachten wir noch einmal unser Beispielprogramm mit der while -Schleife. Dieses lässt wie folgt auch äquivalent mit einer for -Schleife realisieren:\n```\n1 #include <iostream> 2 int main() 3 { 4 for ( int countdown=3; countdown>0; countdown--) { 5 std::cout << countdown << \", \"; 6 } 7 std::cout << \"Los!\\n\"; 8 return 0; 9 }\n```\nDa in jeder for -Schleife ein initialisierter Wert bei jedem Schleifendurchlauf nach einer gegebenen Rechenvorschrift verändert wird, und damit sozusagen die Anzahl der Durchläufe gezählt wird, spricht man auch von einer Zählschleife .\nHinweis: Die Anweisung inkrement kann eine beliebige Anweisung sein. Man könnte beispielsweise durch countdown = countdown -3 beziehungsweise countdown-=3 den Wert von countdown in jedem Schleifendurchlauf um 3 verringern. Wie bei den while -Schleifen muss man jedoch darauf achten, nicht in einer Endlosschleife zu landen.\nLabels und die goto -Anweisung. Mithilfe der Anweisung goto kann man jederzeit zu einer Stelle des Programms springen, welche mit einem sogenannten Label markiert ist:\n```\ngoto markierung; ... // hier geht es dann weiter markierung: ...\n```"
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.8. Kontrollstrukturen"
+    ],
+    "content": "Ein Label kann an jeder beliebigen Stelle des Programms stehen und wird mit einem Doppelpunkt abgeschlossen. Um mit goto zu einem Label zu springen, müssen die goto -Anweisung und das Label innerhalb derselben Funktion (etwa der main -Funktion) stehen. Dabei ist es egal, ob das Label vor oder hinter der goto -Anweisung steht.\nAchtung: Die Verwendung von Labels und goto -Anweisungen führt zu sehr unübersichtlichen »Spaghetti-Programmen« und sollte vermieden werden. Wir haben sie hier nur der Vollständigkeit halber erwähnt. Formal sind goto -Anweisungen niemals notwendig und können immer durch andere Kontrollstrukturen ersetzt werden.\nDie switch -Verzweigung. Die Fallunterscheidung mit Hilfe der Schlüsselwörter if und else haben wir bereits kennengelernt. Möchte man für eine Programmverzweigung mehr als zwei Fälle unterscheiden, so bietet sich manchmal die Verwendung einer switch -Verzweigung anstatt geschachtelter if -else -Verzweigungen an. Die switch -Verzweigung ermöglicht eine Steuerung des Programmflusses in Abhängigkeit eines Ausdrucks, welcher verschiedene konkrete Werte annehmen kann. Der Einfachheit halber beschränken wir uns hier auf ganzzahlige Ausdrücke. Die Syntax der switch -Verzweigung besteht aus den Schlüsselwörtern switch , case , default und break , und wird am besten anhand eines Beispiels erklärt:"
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.8. Kontrollstrukturen"
+    ],
+    "content": "```\n1 #include <iostream> 2 int main() 3 { 4 int zahl; 5 std::cout << \"Gib eine ganze Zahl ein: \"; 6 std::cin >> zahl; 7 switch (zahl) { 8 case 0: 9 std::cout << \"Die Zahl ist 0!\\n\"; 10 break ; 11 case 2:\n```\n```\n12 std::cout << \"Die Zahl ist 2!\\n\"; 13 break ; 14 case 4: 15 std::cout << \"Die Zahl ist 4!\\n\"; 16 break ; 17 default : 18 std::cout << \"Die Zahl ist weder 0 noch 2 noch 4!\\n\"; 19 break ; 20 } 21 return 0; 22 }\n```\nJe nachdem, ob zahl hier den Wert 0, 2 oder 4 hat, werden die Anweisungen nach dem jeweiligen case -Label ausgeführt und damit der entsprechende Text ausgegeben. Die Anweisungen nach dem optionalen default -Label werden ausgeführt, falls der tatsächliche Wert von zahl zu keinem der case -Labels passt. Lässt man das default -Label weg, so wird die switch -Verzweigung in diesem Fall ohne Wirkung verlassen. Dabei sind einige Dinge zu beachten:"
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.8. Kontrollstrukturen"
+    ],
+    "content": "- Mithilfe der case -Labels können beliebig viele Fälle unterschieden werden, jedoch umfasst jedes case -Label nur einen möglichen Wert des Bedingungsaudrucks der Verzweigung. (Im Beispiel ist dieser Ausdruck durch die Variable zahl gegeben.)\n- Nach jedem case -Label können beliebig viele Anweisungen stehen. Am Ende einer solchen Folge von Anweisungen sollte in den meisten Fällen ein break stehen. Der Grund dafür ist der folgende Punkt.\n- Die case -Labels funktionieren wie die Labels im Zusammenhang mit einer goto -Anweisung: Das Programm springt an die Stelle des entsprechenden case -Labels und wird danach linear fortgeführt. Inbesondere werden alle Anweisungen unter den darauffolgenden case -Labels ebenfalls ausgeführt, falls man die break -Anweisung weglässt.\nDie Anweisungen break und continue . Das Schlüsselwort break kennen wir bereits aus der switch -Verzweigung, wo es bewirkt, dass der Körper der Verzweigung verlassen und die Programmausführung mit den Anweisungen nach der Verzweigung fortgesetzt wird. Analog dazu kann man die Anweisung\n```\nbreak ;\n```\ninnerhalb einer for -, while -, oder do -while -Schleife verwenden, um diese an einer beliebigen Stelle abzubrechen, also mit der nächsten Anweisung nach der Schleife fortzufahren. Bei mehreren geschachtelten Schleifen bzw. switch -Anweisungen wird nur diejenige verlassen, welche die break -Anweisung unmittelbar umgibt, beispielsweise:"
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.8. Kontrollstrukturen"
+    ],
+    "content": "```\n1 #include <iostream> 2 3 int main() { 4 for ( int i=0; i<=9; i++) { 5 for ( int j=0; j<=9; j++) {\n```\n```\n6 if (i==5 && j==6) { 7 break ; 8 } 9 std::cout << i << j << \" \"; 10 } 11 std::cout << std::endl; 12 } 13 return 0; 14 }\n```\nDieses Programm, über dessen Sinnhaftigkeit man streiten kann, führt zur Ausgabe der Zahlen von 00 bis 99, wobei die Zahlen von 56 bis 59 ausgelassen werden.\nInnerhalb von Schleifen hat man zusätzlich die Möglichkeit mittels der Anweisung\n```\ncontinue ;\n```\nnur den aktuellen Schleifendurchlauf abzubrechen, das heißt an das Ende des Schleifenkörpers zu springen und mit dem nächsten Durchlauf zu beginnen."
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.9. Strukturierte Programmierung mit Funktionen"
+    ],
+    "content": "Ein wirklich nützliches C++-Programm hat in der Regel einen erheblich größeren Umfang als unsere bisherigen Beispiele. Um große Programme übersichtlicher gestalten zu können, bietet C++ die Möglichkeit, diese in kleine, selbständige Unterprogramme, welche als Funktionen bezeichnet werden, aufzuteilen. Einige Funktionen, etwa die mathematischen aus der Bibliothek <cmath> , haben wir bereits kennen gelernt. Auch die das Hauptprogramm selbst ist eine Funktion mit dem Namen main .\nGanz allgemein führt eine Funktion bestimmte Anweisungen aus und gibt am Ende einen Wert eines vorher festgelegten Typs zurück, den sogenannten Rückgabewert . Dabei können die Anweisungen von einem oder mehreren Übergabeparametern abhängen. Funktionen schreibt man in der Regel zur Erfüllung einer speziellen Aufgabe. Neben der Übersichtlichkeit erhöht ein solches Vorgehen auch die Wiederverwendbarkeit des Codes, da eine einmal geschriebene Funktion in einer Datei abgespeichert und dann von verschiedenen Programmen immer wieder verwendet werden kann.\nÄhnlich wie Variablen müssen alle Funktionen vor ihrem ersten Aufruf deklariert werden, damit sie dem Compiler bekannt sind. Neben der Deklaration, die in jedem Fall vor der ersten Verwendung erfolgen muss, gehört zu einer Funktion auch ihre Definition . Deklaration und Definition können dabei zusammen oder getrennt erfolgen, analog der Deklaration und Initialisierung von Variablen."
+  },
+  {
+    "source": "einfprog-skript-short.pdf",
+    "headings": [
+      "1.9. Strukturierte Programmierung mit Funktionen"
+    ],
+    "content": "Die Definition und Deklaration einer Funktion geschieht abstrakt nach der folgenden Syntax:\n```\nrtyp fname(typ1 par1, typ2 par2, ... , typN parN) { anweisungen; return ret; }\n```"
+  }
+]
